@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Essay Writing Studio</p>
+          <h1>The Helper</h1>
+          <p class="subtitle">
+            Three agents guide a student from idea to polished essay, with approval at every handoff.
+          </p>
+        </div>
+        <div class="status-card" id="statusCard">
+          <p class="status-label">Current step</p>
+          <h2 id="statusTitle">Finding topics</h2>
+          <p id="statusText">Loading ideas from the studio.</p>
+        </div>
+      </header>
+
+      <main class="workflow-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Step 1 · Choose a topic</h3>
+            <p>Search for a theme that fits ages 12–18.</p>
+          </div>
+
+          <form id="topicForm" class="search-bar">
+            <input id="topicInput" type="text" placeholder="Try: friendship, climate, leadership..." />
+            <button type="submit">Find ideas</button>
+          </form>
+
+          <div id="topicLoading" class="loading">Generating topic ideas...</div>
+          <div id="topicList" class="topic-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Step 2 · Draft the essay</h3>
+            <p>Select a topic to generate a draft you can edit.</p>
+          </div>
+
+          <div id="draftSection" class="hidden">
+            <h4 id="draftTitle">Draft</h4>
+            <textarea id="essayDraft" rows="18"></textarea>
+            <div class="actions">
+              <button id="approveDraftBtn" class="primary">Approve draft</button>
+            </div>
+          </div>
+          <div id="draftPlaceholder" class="placeholder">
+            Your draft will appear here after a topic is selected.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>Step 3 · Final review</h3>
+            <p>The final editor checks grammar, spelling, and flow.</p>
+          </div>
+
+          <div id="finalSection" class="hidden">
+            <article id="finalEssay" class="final-essay"></article>
+          </div>
+          <div id="finalPlaceholder" class="placeholder">
+            The finished essay will appear here after you approve the draft.
+          </div>
+        </section>
+
+        <section class="panel schedule-panel">
+          <div class="panel-header">
+            <h3>Step 4 · Build a schedule</h3>
+            <p>Plan the essay work into simple steps for the week.</p>
+          </div>
+
+          <form id="scheduleForm" class="schedule-form">
+            <input id="scheduleTask" type="text" placeholder="Example: brainstorm ideas" />
+            <select id="scheduleDay">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+            <input id="scheduleTime" type="time" value="15:00" />
+            <button type="submit" class="primary">Add task</button>
+          </form>
+
+          <ul id="scheduleList" class="schedule-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
