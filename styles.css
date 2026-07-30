@@ -98,11 +98,18 @@ h1 {
 
 .schedule-panel {
   grid-column: 1 / -1;
+  border-top: 4px solid #ff7a7a;
 }
 
 .panel-header h3 {
   margin: 0 0 6px;
   font-size: 1.05rem;
+}
+
+.schedule-note {
+  margin: 0 0 14px;
+  color: #94494f;
+  font-size: 0.95rem;
 }
 
 .panel-header p {
@@ -193,6 +200,10 @@ button.primary {
   gap: 10px;
   grid-template-columns: 2fr 1fr 1fr auto;
   margin-bottom: 12px;
+}
+
+.schedule-list {
+  min-height: 82px;
 }
 
 .schedule-list {
