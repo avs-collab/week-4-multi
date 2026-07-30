@@ -204,14 +204,32 @@ button.primary {
 }
 
 .schedule-item {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.schedule-label {
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
   align-items: center;
+  gap: 12px;
+  width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #fff8f8;
+  cursor: pointer;
+}
+
+.schedule-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.schedule-label div {
+  display: flex;
+  flex-direction: column;
 }
 
 .schedule-item strong {

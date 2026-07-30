@@ -51,6 +51,11 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function removeScheduleItem(index) {
+  scheduleItems = scheduleItems.filter((_, itemIndex) => itemIndex !== index);
+  renderSchedule();
+}
+
 function renderSchedule() {
   if (!scheduleItems.length) {
     scheduleList.innerHTML = '<li class="schedule-item"><span>No tasks yet. Add one to build your plan.</span></li>';
@@ -59,17 +64,28 @@ function renderSchedule() {
 
   scheduleList.innerHTML = scheduleItems
     .map(
-      (item) => `
+      (item, index) => `
         <li class="schedule-item">
-          <div>
-            <strong>${escapeHtml(item.task)}</strong>
-            <span>${escapeHtml(item.day)} • ${escapeHtml(item.time)}</span>
-          </div>
-          <span>${escapeHtml(item.day)}</span>
+          <label class="schedule-label">
+            <input type="checkbox" data-index="${index}" />
+            <div>
+              <strong>${escapeHtml(item.task)}</strong>
+              <span>${escapeHtml(item.day)} • ${escapeHtml(item.time)}</span>
+            </div>
+          </label>
         </li>
       `
     )
     .join('');
+
+  scheduleList.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+    checkbox.addEventListener('change', (event) => {
+      const index = Number(event.target.dataset.index);
+      if (event.target.checked) {
+        removeScheduleItem(index);
+      }
+    });
+  });
 }
 
 function parseTopics(rawText) {
